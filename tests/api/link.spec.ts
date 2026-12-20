@@ -233,6 +233,12 @@ describe('/api/link/create', { concurrent: false }, () => {
     expect(await getStoredLink('dashboard')).toBeNull()
   })
 
+  it.each(['p', 'api'])('returns 400 when slug %s is reserved for public routes', async (slug) => {
+    const response = await postJson('/api/link/create', { url: 'https://example.com', slug })
+    expect(response.status).toBe(400)
+    expect(await getStoredLink(slug)).toBeNull()
+  })
+
   it('creates a link whose slug only contains a reserved slug', async () => {
     const slug = trackSlug(`dashboard-${crypto.randomUUID()}`)
     const response = await postJson('/api/link/create', { url: 'https://example.com', slug })
@@ -298,6 +304,12 @@ describe('/api/link/upsert', { concurrent: false }, () => {
     const response = await postJson('/api/link/upsert', { url: 'https://example.com', slug: 'dashboard' })
     expect(response.status).toBe(400)
     expect(await getStoredLink('dashboard')).toBeNull()
+  })
+
+  it.each(['p', 'api'])('returns 400 when upsert slug %s is reserved for public routes', async (slug) => {
+    const response = await postJson('/api/link/upsert', { url: 'https://example.com', slug })
+    expect(response.status).toBe(400)
+    expect(await getStoredLink(slug)).toBeNull()
   })
 
   it('masks password in response and stores hashed password', async () => {
