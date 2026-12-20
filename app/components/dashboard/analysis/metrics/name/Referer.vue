@@ -5,18 +5,13 @@ defineProps<{
 </script>
 
 <template>
-  <a
-    :href="`http://${name}`"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="flex w-full min-w-0 items-start gap-1"
-  >
+  <div class="flex w-full min-w-0 items-start gap-1">
     <Avatar
       class="size-5 shrink-0 p-0.5"
     >
       <AvatarImage
-        :src="name ? `https://favicon.domain.pizza/${name}?large=true` : '/icon.png'"
-        :alt="name"
+        src="/icon.png"
+        alt=""
         loading="lazy"
         width="20"
         height="20"
@@ -24,7 +19,7 @@ defineProps<{
       <AvatarFallback>
         <img
           src="/icon.png"
-          :alt="name"
+          alt=""
           loading="lazy"
           width="20"
           height="20"
@@ -32,5 +27,5 @@ defineProps<{
       </AvatarFallback>
     </Avatar>
     <span class="min-w-0 break-all">{{ name }}</span>
-  </a>
+  </div>
 </template>

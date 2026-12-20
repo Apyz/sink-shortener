@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { DashboardLink } from '@/types/dashboard-links'
 import { CalendarPlus2, Flame, Hourglass, MousePointerClick, ShieldAlert, Users } from '@lucide/vue'
-import { parseURL } from 'ufo'
 
 const props = defineProps<{
   link: DashboardLink
@@ -36,18 +35,8 @@ const requestUrl = useRequestURL()
 const host = requestUrl.host
 const displayHost = computed(() => props.link.domain || host)
 
-function getLinkHost(url: string): string | undefined {
-  const { host } = parseURL(url)
-  return host
-}
-
 const shortLink = computed(() => `${requestUrl.protocol}//${displayHost.value}/${props.link.slug}`)
-const linkIcon = computed(() => {
-  if (props.link.favicon)
-    return props.link.favicon
-  const targetHost = getLinkHost(props.link.url)
-  return targetHost ? `https://favicon.domain.pizza/${targetHost}?large=true` : '/icon.png'
-})
+const linkIcon = computed(() => props.link.favicon || '/icon.png')
 const isExpired = computed(() => Boolean(props.link.expiration && props.link.expiration <= Math.floor(Date.now() / 1000)))
 const noteText = computed(() => props.link.comment?.trim() ?? '')
 const noteTitle = computed(() => noteText.value.split('\n')[0]?.trim() ?? '')
